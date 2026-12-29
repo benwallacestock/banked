@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { type Hand, initialState, reducer } from '../game'
 import { HISTORY_KEY as APP_HISTORY_KEY, recordGame } from '../history'
@@ -59,6 +59,28 @@ describe('Landing', () => {
     recordGame(storage, finished().game, 2)
     render(<Landing storage={storage} />)
     expect(primary()).toEqual(['Open the app', 'Continue to the app', 'Continue to the app'])
+  })
+
+  it('says Open the app once on a phone: the header leaves its button out under 800px, on the home page only', () => {
+    const header = () => document.querySelector('header a[href="/app"]')!
+    render(<Landing storage={memoryStorage()} />)
+    expect(header().className).toContain('max-[800px]:invisible')
+    cleanup()
+    render(<Privacy />)
+    expect(header().className).not.toContain('max-[800px]:invisible')
+  })
+
+  it('has the buttons, then the clip, then the worked hand, in the order a phone shows them', () => {
+    render(<Landing storage={memoryStorage()} />)
+    const hero = screen.getByRole('region', { name: /Show it the hand/ })
+    const install = within(hero).getByRole('button', { name: 'Install on your phone' })
+    const clip = within(hero).getByRole('img', { name: 'Four cards locked at 31 for Tom' })
+    const hand = within(hero).getByText('A worked hand: 12, 9, 6 and +4 make 31, banked.')
+    const tryHand = within(hero).getByRole('link', { name: 'Try a hand' })
+    const follows = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(follows(install, clip)).toBe(true)
+    expect(follows(clip, hand)).toBe(true)
+    expect(follows(screen.getByText(/^27, \+4/), tryHand)).toBe(true)
   })
 
   it('shows how to install when the browser offers no prompt', async () => {

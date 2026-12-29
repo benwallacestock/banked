@@ -55,7 +55,13 @@ export function PageShell({ page, children }: { page: PageInfo; children: ReactN
             <Lockup height={30} />
           </a>
         )}
-        <a href={APP_BASE} className={`${buttonClass('secondary', 'sm')} inline-flex items-center`}>
+        {/* Under 800px the home page's own buttons are just below, so the
+            header leaves this one out rather than say it twice. It keeps its
+            room, and the wordmark sits where it does on every page. */}
+        <a
+          href={APP_BASE}
+          className={`${buttonClass('secondary', 'sm')} inline-flex items-center ${home ? 'max-[800px]:invisible' : ''}`}
+        >
           Open the app
         </a>
       </header>

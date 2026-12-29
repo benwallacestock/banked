@@ -61,9 +61,14 @@ const GUIDES = [
 export function Landing({ storage }: { storage?: Storage }) {
   return (
     <PageShell page={HOME}>
+      {/* On a phone or a tablet, one column: the words and the two buttons,
+          then the clip, then the worked hand. From 800px the clip has a
+          column of its own beside the other two; the second row's 1fr takes
+          whatever height the phone has to spare, so the worked hand sits
+          straight under the buttons. */}
       <section
         aria-labelledby="hero"
-        className="grid items-start gap-6 py-8 min-[800px]:grid-cols-[7fr_5fr] min-[800px]:gap-10"
+        className="grid items-start gap-6 py-8 min-[800px]:grid-cols-[7fr_5fr] min-[800px]:grid-rows-[auto_1fr] min-[800px]:gap-x-10"
       >
         <div className="flex flex-col gap-6">
           <h1 id="hero" className="m-0 font-display text-hero leading-[0.98] font-bold tracking-[-0.03em]">
@@ -75,9 +80,9 @@ export function Landing({ storage }: { storage?: Storage }) {
             who leads.
           </p>
           <Actions storage={storage} />
-          <WorkedHand />
         </div>
         <Phone />
+        <WorkedHand />
       </section>
 
       <Section label="How a round goes">
@@ -156,7 +161,9 @@ export default Landing
 // Keep one phone in the layout. The still from the tour works offline too.
 // Beside the headline it is sized to the window's height as well (32svh, as
 // on a phone, from 200px to 300px wide), so the whole hero fits a laptop's
-// screen.
+// screen. The still keeps the room the clip's controls take, over the phone
+// beside the headline and under it on a phone (Preview), so nothing moves
+// when the clip arrives.
 function Phone() {
   const frame = useRef<HTMLElement>(null)
   const [Player, setPlayer] = useState<ComponentType<{ visible: boolean }>>()
@@ -179,12 +186,12 @@ function Phone() {
   return (
     <figure
       ref={frame}
-      className="m-0 mx-auto flex w-full flex-col gap-6 border-t border-track pt-6 min-[800px]:max-w-[min(300px,max(200px,32svh))] min-[800px]:border-0 min-[800px]:pt-0"
+      className="m-0 mx-auto flex w-full flex-col gap-3 min-[800px]:col-start-2 min-[800px]:row-span-2 min-[800px]:row-start-1 min-[800px]:max-w-[min(300px,max(200px,32svh))] min-[800px]:gap-6"
     >
       {Player ? (
         <Player visible={visible} />
       ) : (
-        <div className="preview-frame mt-19">
+        <div className="preview-frame mb-14 min-[800px]:mt-19 min-[800px]:mb-0">
           <img
             src="/landing/scan.webp"
             alt="Four cards locked at 31 for Tom"
@@ -200,50 +207,53 @@ function Phone() {
 }
 
 // The example is also the first hand in the demo. The full calculator is
-// available offline if the optional demo chunk cannot be fetched.
+// available offline if the optional demo chunk cannot be fetched. On a phone
+// it is a block of its own under the clip: the cards and the total on one
+// line, the working under them, then Try a hand as a button. Beside the clip
+// it sits under the buttons, Try a hand a link at the right.
 function WorkedHand() {
   const [Demo, setDemo] = useState<ComponentType>()
   return (
-    <div className="border-t border-track pt-6 min-[800px]:mt-3">
+    <div className="pt-4 min-[800px]:col-start-1 min-[800px]:row-start-2 min-[800px]:mt-3 min-[800px]:border-t min-[800px]:border-track min-[800px]:pt-6">
       {Demo ? (
         <Demo />
       ) : (
-        <>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <figure className="m-0 flex items-center gap-3">
-              <figcaption className="sr-only">A worked hand: 12, 9, 6 and +4 make 31, banked.</figcaption>
-              <ol className="m-0 flex list-none gap-1 p-0 min-[800px]:gap-1.5" aria-hidden="true">
-                {HAND.map((card) => (
-                  <li
-                    key={card}
-                    className="flex aspect-[5/7] w-[clamp(32px,9vw,64px)] items-center justify-center rounded-card bg-card font-display text-card-value font-semibold text-bg"
-                  >
-                    {card}
-                  </li>
-                ))}
-              </ol>
-              <span className="flex flex-col font-display text-caption font-semibold text-ok min-[800px]:text-body min-[1000px]:flex-row min-[1000px]:items-baseline min-[1000px]:gap-2">
-                <span className="text-banked leading-none font-bold tracking-[-0.03em] text-ok">31</span>
-                <span>banked</span>
-              </span>
-            </figure>
-            <a
-              href={CALCULATOR.path}
-              className="inline-flex min-h-11 items-center text-button font-semibold text-text underline underline-offset-4"
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                event.preventDefault()
-                void import('./TryHand').then(
-                  (module) => setDemo(() => module.default),
-                  () => location.assign(CALCULATOR.path),
-                )
-              }}
-            >
-              Try a hand
-            </a>
-          </div>
-          <p className="m-0 mt-3 text-secondary text-muted">27, +4 · 3 of 7 numbers · takes the lead with 104</p>
-        </>
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <figure className="m-0 flex items-center gap-3">
+            <figcaption className="sr-only">A worked hand: 12, 9, 6 and +4 make 31, banked.</figcaption>
+            <ol className="m-0 flex list-none gap-1 p-0 min-[800px]:gap-1.5" aria-hidden="true">
+              {HAND.map((card) => (
+                <li
+                  key={card}
+                  className="flex aspect-[5/7] w-[clamp(32px,9vw,64px)] items-center justify-center rounded-card bg-card font-display text-card-value font-semibold text-bg"
+                >
+                  {card}
+                </li>
+              ))}
+            </ol>
+            <span className="flex flex-col font-display text-body font-semibold text-ok max-[800px]:flex-row max-[800px]:items-baseline max-[800px]:gap-2 min-[1000px]:flex-row min-[1000px]:items-baseline min-[1000px]:gap-2">
+              <span className="text-banked leading-none font-bold tracking-[-0.03em] text-ok">31</span>
+              <span>banked</span>
+            </span>
+          </figure>
+          <p className="m-0 mt-1 basis-full text-secondary text-muted min-[800px]:order-last">
+            27, +4 · 3 of 7 numbers · takes the lead with 104
+          </p>
+          <a
+            href={CALCULATOR.path}
+            className="inline-flex min-h-11 items-center text-button font-semibold text-text underline underline-offset-4 max-[800px]:mt-2 max-[800px]:rounded-lg max-[800px]:border max-[800px]:border-border max-[800px]:px-4 max-[800px]:font-medium max-[800px]:no-underline max-[800px]:transition-colors max-[800px]:duration-150 max-[800px]:hover:bg-surface"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+              event.preventDefault()
+              void import('./TryHand').then(
+                (module) => setDemo(() => module.default),
+                () => location.assign(CALCULATOR.path),
+              )
+            }}
+          >
+            Try a hand
+          </a>
+        </div>
       )}
     </div>
   )
