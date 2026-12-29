@@ -191,7 +191,7 @@ function Phone() {
       {Player ? (
         <Player visible={visible} />
       ) : (
-        <div className="preview-frame mb-14 min-[800px]:mt-19 min-[800px]:mb-0">
+        <div className="preview-frame mb-16 min-[800px]:mt-19 min-[800px]:mb-0">
           <img
             src="/landing/scan.webp"
             alt="Four cards locked at 31 for Tom"

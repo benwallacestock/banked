@@ -31,13 +31,13 @@ export default function Preview({ visible }: { visible: boolean }) {
   }
 
   // Beside the headline the controls sit over the phone, as before. On a
-  // phone or a tablet they sit under it, the phone's own width, in a quieter
-  // dress: the chosen clip on the surface, the pause unboxed, every target
-  // still 44px. The still in Landing.tsx keeps their room either way.
+  // phone or a tablet they sit under it, the phone's own width, looking the
+  // same: a track with the chosen clip filled in, so it reads as a switch. The
+  // still in Landing.tsx keeps their room either way.
   return (
     <>
-      <div className="flex items-center gap-3 max-[800px]:order-last max-[800px]:mx-auto max-[800px]:w-[min(100%,32svh,16rem)] max-[800px]:gap-1">
-        <div className="grid grow grid-cols-2 rounded-lg bg-surface p-1 max-[800px]:gap-1 max-[800px]:bg-transparent max-[800px]:p-0">
+      <div className="flex items-center gap-3 max-[800px]:order-last max-[800px]:mx-auto max-[800px]:w-[min(100%,32svh,16rem)]">
+        <div className="grid grow grid-cols-2 rounded-lg bg-surface p-1">
           {clips.map((item) => (
             <button
               key={item.name}
@@ -49,7 +49,7 @@ export default function Preview({ visible }: { visible: boolean }) {
                   setClip(item)
                 }
               }}
-              className="flex h-11 items-center justify-center gap-2 rounded-card text-button font-semibold text-muted hover:text-text aria-pressed:bg-text aria-pressed:text-bg max-[800px]:rounded-lg max-[800px]:font-medium max-[800px]:aria-pressed:bg-surface max-[800px]:aria-pressed:text-text"
+              className="flex h-11 items-center justify-center gap-2 rounded-card text-button font-semibold text-muted hover:text-text aria-pressed:bg-text aria-pressed:text-bg"
             >
               {item.name === 'scan' ? (
                 <CameraIcon />
@@ -62,12 +62,7 @@ export default function Preview({ visible }: { visible: boolean }) {
             </button>
           ))}
         </div>
-        <IconButton
-          size={48}
-          aria-label={playing ? 'Pause video' : 'Play video'}
-          onClick={toggle}
-          className="max-[800px]:size-11 max-[800px]:border-transparent"
-        >
+        <IconButton size={48} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <path d={playing ? 'M5 3h3v14H5zM12 3h3v14h-3z' : 'M5 2l12 8-12 8z'} />
           </svg>
