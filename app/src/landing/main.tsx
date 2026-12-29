@@ -17,7 +17,7 @@ import { pageAt } from './pages'
 const redirect = landingRedirect(location.pathname, location.search, isStandalone())
 if (redirect) location.replace(redirect)
 else {
-  watchForUpdates()
+  watchForUpdates('page')
   const page = pageAt(location.pathname)
   const load = page && LOADERS[page.module]
   const root = document.getElementById('root')!

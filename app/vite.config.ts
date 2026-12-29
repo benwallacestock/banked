@@ -191,9 +191,15 @@ export default defineConfig(({ mode }) => {
       dropPhoneOnlyFiles(phone),
       prerender({ mode, define }),
       VitePWA({
-        // A new version waits until Home's "A new version is ready" row is
-        // pressed (src/app/update.ts registers the worker), so a game is
-        // never reloaded under the players.
+        // The worker is our own (src/sw/sw.ts): the precache below, the
+        // app served from it, and the public pages fetched fresh. A new
+        // version waits until Home's "A new version is ready" row is pressed
+        // (src/app/update.ts registers the worker), so a game is never
+        // reloaded under the players; with no window of the app open it
+        // takes over at once.
+        strategies: 'injectManifest',
+        srcDir: 'src/sw',
+        filename: 'sw.ts',
         registerType: 'prompt',
         // The glob below already precaches the icons.
         includeManifestIcons: false,
@@ -277,12 +283,16 @@ export default defineConfig(({ mode }) => {
             { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
-        workbox: {
+        injectManifest: {
+          // A classic script, as registered (src/app/update.ts), so it can
+          // import public/sw-cleanup.js and public/sw-progress.js.
+          rollupFormat: 'iife',
           // The app's shell and every public page, every chunk, the fonts
           // (bundled, so nothing is fetched from elsewhere), the icons and
           // the landing page's pictures: after one visit the app and the
           // public pages open with no network. A page's address finds its
-          // file ('/faq', faq.html) as the Worker's does.
+          // file ('/faq', faq.html) as the Worker's does. Online, the public
+          // pages and their pictures are fetched fresh first (src/sw/rules.ts).
           //
           // The scanner too: its runtime (the .wasm, 15 MB, 3.8 MB
           // compressed) and the big model with its config (src/scan/models.ts,
@@ -312,21 +322,6 @@ export default defineConfig(({ mode }) => {
           // The runtime is the largest file (workbox skips anything over 2 MB
           // unless told).
           maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
-          // Any address in the app gets its shell; other addresses not
-          // precached go to the network (a 404 there).
-          navigateFallback: 'app.html',
-          navigateFallbackAllowlist: [APP_PATHS],
-          cleanupOutdatedCaches: true,
-          // The first install takes charge of the page it was installed from
-          // (and any other open), so that page's scan then reads the
-          // scanner's files from the cache. Only the first: a new version
-          // still waits for Home's Reload.
-          clientsClaim: true,
-          // Deletes the caches older builds filled with the runtime and model
-          // when the camera was first used (public/sw-cleanup.js), and tells
-          // a waiting page how far the install has fetched the scanner's
-          // files (public/sw-progress.js).
-          importScripts: ['sw-cleanup.js', 'sw-progress.js'],
         },
       }),
     ],

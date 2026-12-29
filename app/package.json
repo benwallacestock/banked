@@ -12,6 +12,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
+    "update-check": "node scripts/update-check.mjs",
     "ad": "node scripts/marketing/record.mjs --ad",
     "marketing": "node scripts/marketing/record.mjs",
     "icons": "node scripts/make-icons.mjs",
@@ -46,6 +47,9 @@
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
+    "workbox-core": "7.4.1",
+    "workbox-precaching": "7.4.1",
+    "workbox-routing": "7.4.1",
     "wrangler": "4.173.1"
   },
   "packageManager": "pnpm@11.5.1",
