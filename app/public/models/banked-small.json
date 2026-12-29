@@ -1,0 +1,57 @@
+{
+  "model": "YOLOX-Nano",
+  "file": "banked-small.onnx",
+  "threshold": 0.5,
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      384,
+      640
+    ],
+    "dtype": "float32",
+    "channels": "BGR",
+    "range": "0-255, no normalisation",
+    "resize": "scale by r = min(H/h, W/w), place top-left, pad with 114"
+  },
+  "output": {
+    "name": "output",
+    "shape": [
+      1,
+      "anchors",
+      28
+    ],
+    "dtype": "float32",
+    "layout": "cx, cy, w, h (input pixels; divide by r), objectness, 23 class probabilities (sigmoids applied)",
+    "score": "objectness x probability of the anchor's top class"
+  },
+  "classes": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "plus2",
+    "plus4",
+    "plus6",
+    "plus8",
+    "plus10",
+    "x2",
+    "freeze",
+    "flip_three",
+    "second_chance",
+    "back"
+  ],
+  "checkpoint": "training/runs/real-v8/chosen.pth",
+  "val_ap50_95": 0.8598,
+  "epoch": 21
+}

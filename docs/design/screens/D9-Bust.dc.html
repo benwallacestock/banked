@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D9: bust recorded</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.hb{width:44px;height:44px;flex-shrink:0;border:1px solid #4A514C;border-radius:8px;background:transparent;color:#F2F4F2;display:flex;align-items:center;justify-content:center;padding:0}
+.sg{flex:1 1 0;height:4px;border-radius:2px;background:#333935}
+.sg.d{background:#8E9590}
+.sg.cur{background:#F2F4F2}
+.sg.ok{background:#3DDC84}
+.c{position:absolute;top:74px;width:64px;height:90px;background:#F3F1EA;border-radius:6px;outline:3px solid #3DDC84;outline-offset:2px;color:#171A18;font:700 15px 'Space Grotesk',system-ui,sans-serif}
+.c span{position:absolute;left:6px;top:6px}
+.c.am{outline:3px dashed #F5B83D}
+.c.gr{outline-color:#9AA09C}
+.lb{font-size:13px;font-weight:600;color:#A9AFAB}
+.k{height:44px;border:1px solid #4A514C;border-radius:8px;background:#1A1D1B;color:#F2F4F2;font:600 17px 'Space Grotesk',system-ui,sans-serif;padding:0}
+.k.on{background:#F2F4F2;border-color:#F2F4F2;color:#0F1110;font-weight:700}
+.k.unsure{border:2px dashed #F5B83D;color:#F5B83D}
+.k.act{font:500 13px Inter,system-ui,sans-serif}
+.k.act.on{background:#333935;border-color:#F2F4F2;color:#F2F4F2;font-weight:600}
+.big .k{height:56px}
+.big .k.act{height:48px}
+.off .k{opacity:0.35}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #0F1110; color: #F2F4F2; font-family: Inter, system-ui, sans-serif">
+<div style="box-sizing: border-box; padding: 52px 12px 8px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="hb" aria-label="Previous player"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 17px; font-weight: 600">Maya bust</span><span style="font: 600 20px 'Space Grotesk', system-ui, sans-serif">118</span></div>
+<div style="font-size: 13px; color: #A9AFAB">Hand 3 of 8 done · next Tom</div>
+</div>
+<button class="hb" aria-label="Next player"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
+<button class="hb" aria-label="All players and standings"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+</div>
+<div style="display: flex; gap: 4px"><div class="sg d"></div><div class="sg d"></div><div class="sg d"></div><div class="sg"></div><div class="sg"></div><div class="sg"></div><div class="sg"></div><div class="sg"></div></div>
+</div>
+<div class="big off" style="flex-grow: 1; box-sizing: border-box; padding: 12px 20px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lb">Numbers</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<button class="k" disabled>0</button>
+<button class="k" disabled>1</button>
+<button class="k" disabled>2</button>
+<button class="k" disabled>3</button>
+<button class="k" disabled>4</button>
+<button class="k" disabled>5</button>
+<button class="k" disabled>6</button>
+<button class="k" disabled>7</button>
+<button class="k" disabled>8</button>
+<button class="k" disabled>9</button>
+<button class="k" disabled>10</button>
+<button class="k" disabled>11</button>
+<button class="k" disabled>12</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lb">Bonus</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<button class="k" disabled>+2</button>
+<button class="k" disabled>+4</button>
+<button class="k" disabled>+6</button>
+<button class="k" disabled>+8</button>
+<button class="k" disabled>+10</button>
+<button class="k" disabled>×2</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lb">Action cards, no points</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button class="k act" disabled>Freeze</button>
+<button class="k act" disabled>Flip three</button>
+<button class="k act" disabled>Second chance</button>
+</div>
+</div>
+</div>
+<div style="box-sizing: border-box; padding: 12px 20px 24px; border-top: 1px solid #333935; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<div style="font: 700 44px/1 'Space Grotesk', system-ui, sans-serif; color: #FF9C8A">Bust</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: #A9AFAB">
+<div>0 this round</div>
+<div>Total stays <strong style="color: #F2F4F2; font-weight: 600">118</strong></div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="width: 136px; height: 48px; border: 1px solid #4A514C; border-radius: 8px; background: transparent; color: #F2F4F2; font: 500 15px Inter, system-ui, sans-serif">Undo bust</button>
+<button style="flex-grow: 1; height: 48px; border: 0; border-radius: 8px; background: #F2F4F2; color: #0F1110; font: 600 16px Inter, system-ui, sans-serif">Next: Tom</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

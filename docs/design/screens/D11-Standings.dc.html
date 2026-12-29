@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D11: standings</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.r{padding:9px 0;border-bottom:1px solid #333935;display:flex;align-items:center;gap:12px}
+.r .n{width:20px;font:600 14px 'Space Grotesk',system-ui,sans-serif;color:#A9AFAB}
+.r .w{flex-grow:1;display:flex;flex-direction:column;gap:2px}
+.r .nm{font-size:16px;font-weight:600}
+.r .h{font-size:13px;color:#A9AFAB;font-variant-numeric:tabular-nums}
+.r .h.p{color:#F5B83D}
+.r .t{font:600 24px/1 'Space Grotesk',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #0F1110; color: #F2F4F2; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font: 700 30px/1.1 'Space Grotesk', system-ui, sans-serif">Standings</h1>
+<div style="font-size: 14px; color: #A9AFAB">Round 4 · first to 200 · 5 hands still to scan</div>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #333935">
+<div class="r"><div class="n">1</div><div class="w"><div class="nm">Maya</div><div class="h">41 · bust · 77 · 66</div></div><div class="t">184</div></div>
+<div class="r"><div class="n">2</div><div class="w"><div class="nm">Priya</div><div class="h">52 · 19 · 37 · 23</div></div><div class="t">131</div></div>
+<div class="r"><div class="n">3</div><div class="w"><div class="nm">Aiko</div><div class="h p">45 · 31 · 38 · to scan</div></div><div class="t">114</div></div>
+<div class="r"><div class="n">4</div><div class="w"><div class="nm">Lena</div><div class="h p">36 · 40 · 29 · to scan</div></div><div class="t">105</div></div>
+<div class="r"><div class="n">5</div><div class="w"><div class="nm">Tom</div><div class="h p">28 · 35 · 33 · next to scan</div></div><div class="t">96</div></div>
+<div class="r"><div class="n">6</div><div class="w"><div class="nm">Jon</div><div class="h">30 · 44 · bust · bust</div></div><div class="t">74</div></div>
+<div class="r"><div class="n">7</div><div class="w"><div class="nm">Ben</div><div class="h p">22 · bust · 51 · to scan</div></div><div class="t">73</div></div>
+<div class="r"><div class="n">8</div><div class="w"><div class="nm">Sam</div><div class="h p">18 · 27 · bust · to scan</div></div><div class="t">45</div></div>
+</div>
+<div style="flex-grow: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button style="height: 48px; border: 0; border-radius: 8px; background: #F2F4F2; color: #0F1110; font: 600 16px Inter, system-ui, sans-serif">Scan Tom's hand</button>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #4A514C; border-radius: 8px; background: transparent; color: #F2F4F2; font: 500 15px Inter, system-ui, sans-serif">Undo last</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #4A514C; border-radius: 8px; background: transparent; color: #F2F4F2; font: 500 15px Inter, system-ui, sans-serif">End game</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D12: change a past hand</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.h{width:100%;min-height:68px;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid #333935;background:transparent;color:#F2F4F2;display:flex;align-items:center;gap:12px;text-align:left;font-family:Inter,system-ui,sans-serif}
+.h .w{flex-grow:1;display:flex;flex-direction:column;gap:3px}
+.h .rd{font-size:16px;font-weight:600}
+.h .cd{font-size:13px;color:#A9AFAB;font-variant-numeric:tabular-nums}
+.h .cd.b{color:#FF9C8A}
+.h .t{font:600 24px/1 'Space Grotesk',system-ui,sans-serif}
+.h svg{color:#A9AFAB;flex-shrink:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #0F1110; color: #F2F4F2; font-family: Inter, system-ui, sans-serif">
+<button aria-label="Back to standings" style="width: 44px; height: 44px; border: 1px solid #4A514C; border-radius: 8px; background: transparent; color: #F2F4F2; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font: 700 30px/1.1 'Space Grotesk', system-ui, sans-serif">Maya's hands</h1>
+<div style="font-size: 14px; line-height: 1.45; color: #A9AFAB">Tap a round to reopen it on the keypad. Totals update as soon as you save.</div>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #333935">
+<button class="h"><span class="w"><span class="rd">Round 1</span><span class="cd">12 · 11 · 10 · 8</span></span><span class="t">41</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
+<button class="h"><span class="w"><span class="rd">Round 2</span><span class="cd b">Bust</span></span><span class="t">0</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
+<button class="h"><span class="w"><span class="rd">Round 3</span><span class="cd">12 · 11 · 10 · 9 · 8 · 7 · +10 · +8 · +2</span></span><span class="t">77</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
+<button class="h"><span class="w"><span class="rd">Round 4</span><span class="cd">12 · 9 · 7 · 3 · ×2 · +4 · Second chance</span></span><span class="t">66</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<div style="font-size: 14px; color: #A9AFAB">Total after round 4</div>
+<div style="font: 700 32px/1 'Space Grotesk', system-ui, sans-serif">184</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

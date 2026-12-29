@@ -1,0 +1,91 @@
+# Cloudflare response headers (app/README.md, Hosting).
+
+/*
+  # Cross-origin isolation: lets onnxruntime-web run the scan's WASM on
+  # several threads (SharedArrayBuffer), as the dev and phone servers send.
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+
+# Search engines index the public pages on the one host, banked.bnjmn.ws
+# (each names it as canonical), and not the app: its shell, for /app and
+# every address under it and the old app paths (public/_redirects), says
+# noindex in its page too. Not the workers.dev address, which serves the
+# same files.
+/app
+  X-Robots-Tag: noindex
+/app/*
+  X-Robots-Tag: noindex
+/setup
+  X-Robots-Tag: noindex
+/hand
+  X-Robots-Tag: noindex
+/standings
+  X-Robots-Tag: noindex
+/round-done
+  X-Robots-Tag: noindex
+/game-over
+  X-Robots-Tag: noindex
+/history
+  X-Robots-Tag: noindex
+/history/*
+  X-Robots-Tag: noindex
+/hands/*
+  X-Robots-Tag: noindex
+/players/*
+  X-Robots-Tag: noindex
+https://banked.b-wallacestock.workers.dev/*
+  X-Robots-Tag: noindex
+
+# Hashed file names: never change, so kept for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Always checked, so a new version is found (the service worker then waits
+# for Home's Reload).
+/
+  Cache-Control: no-cache
+/app
+  Cache-Control: no-cache
+/app/*
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/privacy
+  Cache-Control: no-cache
+/flip-7-scoring
+  Cache-Control: no-cache
+/flip-7-score-calculator
+  Cache-Control: no-cache
+/flip-7-score-sheet
+  Cache-Control: no-cache
+/faq
+  Cache-Control: no-cache
+/sitemap.xml
+  Cache-Control: no-cache
+/robots.txt
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/build.json
+  Cache-Control: no-cache
+/sw-cleanup.js
+  Cache-Control: no-cache
+/sw-progress.js
+  Cache-Control: no-cache
+
+# The models keep their names when replaced: checked each time (the service
+# worker precaches them for offline use).
+/models/*
+  Cache-Control: no-cache
+
+# Workers static assets know no type for .onnx: say it.
+/models/*.onnx
+  Content-Type: application/octet-stream

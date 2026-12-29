@@ -1,0 +1,16 @@
+# Cloudflare routing (app/README.md, Hosting). Each public page is its own
+# file (dist/privacy.html for /privacy, written by prerender.ts), served as
+# it is. With public/404.html present any other unknown address is a real
+# 404, so the app's own addresses are listed here, all given the app's shell
+# (dist/app.html, served for /app). Exact paths first, then the splats; the
+# same list is APP_PATHS in src/boot.ts.
+/setup /app 200
+/hand /app 200
+/standings /app 200
+/round-done /app 200
+/game-over /app 200
+/history /app 200
+/app/* /app 200
+/hands/* /app 200
+/history/* /app 200
+/players/* /app 200

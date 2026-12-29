@@ -1,0 +1,6 @@
+# setuptools artifacts from building the vendored YOLOX package
+third_party/yolox/build/
+*.egg-info/
+
+# Real test sets made from the phone captures (README, "Training on the phone captures")
+testset-*/

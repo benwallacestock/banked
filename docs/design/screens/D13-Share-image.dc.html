@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D13: shareable result image</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.f{display:flex;justify-content:space-between;align-items:baseline;font-size:36px;line-height:64px;border-bottom:2px solid #333935}
+.f b{font:600 40px 'Space Grotesk',system-ui,sans-serif}
+.st{display:flex;flex-direction:column;gap:8px}
+.st span{font-size:26px;color:#A9AFAB}
+.st strong{font:600 34px/1.2 'Space Grotesk',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 80px; display: flex; flex-direction: column; gap: 44px; background: #0F1110; color: #F2F4F2; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 30px; color: #A9AFAB">14 December 2026 · 5 rounds · 8 players</div>
+<h1 style="margin: 0; font: 700 84px/1.05 'Space Grotesk', system-ui, sans-serif">Maya wins with 206</h1>
+</div>
+<svg role="img" aria-label="Running totals by round for the top three: Maya finishes on 206, Lena on 193, Priya on 172" width="920" height="473" viewBox="0 0 350 180" style="display: block; flex-shrink: 0">
+<g transform="translate(0,12)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 150H280" stroke="#4A514C" stroke-width="1"/>
+<path d="M24 12H280" stroke="#6B736E" stroke-width="1" stroke-dasharray="3 4"/>
+<polyline points="24,114.1 88,101 152,75.5 216,59.6 280,31.3" stroke="#A9AFAB" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="24,125.2 88,97.6 152,77.6 216,37.5 280,16.8" stroke="#A9AFAB" stroke-width="2"/>
+<polyline points="24,121.7 88,121.7 152,68.6 216,23 280,7.9" stroke="#F2F4F2" stroke-width="3"/>
+<g stroke="none" font-family="Inter, system-ui, sans-serif" font-size="11">
+<text x="0" y="16" fill="#A9AFAB">200</text>
+<text x="290" y="8" fill="#F2F4F2" font-weight="600">Maya 206</text>
+<text x="290" y="24" fill="#C9CECA">Lena 193</text>
+<text x="290" y="40" fill="#C9CECA">Priya 172</text>
+<text x="24" y="166" fill="#A9AFAB" text-anchor="middle">R1</text>
+<text x="88" y="166" fill="#A9AFAB" text-anchor="middle">R2</text>
+<text x="152" y="166" fill="#A9AFAB" text-anchor="middle">R3</text>
+<text x="216" y="166" fill="#A9AFAB" text-anchor="middle">R4</text>
+<text x="280" y="166" fill="#A9AFAB" text-anchor="middle">R5</text>
+</g>
+</g>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; border-top: 2px solid #333935">
+<div class="f"><span>1 Maya</span><b>206</b></div>
+<div class="f"><span>5 Aiko</span><b>154</b></div>
+<div class="f"><span>2 Lena</span><b>193</b></div>
+<div class="f"><span>6 Jon</span><b>122</b></div>
+<div class="f"><span>3 Priya</span><b>172</b></div>
+<div class="f"><span>7 Sam</span><b>102</b></div>
+<div class="f"><span>4 Tom</span><b>162</b></div>
+<div class="f"><span>8 Ben</span><b>100</b></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<div class="st"><span>Biggest round</span><strong>Maya, 77</strong></div>
+<div class="st"><span>Busts</span><strong>7 of 40 hands</strong></div>
+<div class="st"><span>Lead changes</span><strong>2</strong></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

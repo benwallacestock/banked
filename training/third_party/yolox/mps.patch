@@ -1,0 +1,67 @@
+--- a/yolox/models/yolo_head.py
++++ b/yolox/models/yolo_head.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+ # -*- coding:utf-8 -*-
+ # Copyright (c) Megvii Inc. All rights reserved.
++# Modified from upstream YOLOX for Banked: tensor casts use .to() so it runs on Apple silicon (MPS); see VENDORED.md.
+ 
+ import math
+ from loguru import logger
+@@ -220,7 +221,7 @@
+         hsize, wsize = output.shape[-2:]
+         if grid.shape[2:4] != output.shape[2:4]:
+             yv, xv = meshgrid([torch.arange(hsize), torch.arange(wsize)])
+-            grid = torch.stack((xv, yv), 2).view(1, 1, hsize, wsize, 2).type(dtype)
++            grid = torch.stack((xv, yv), 2).view(1, 1, hsize, wsize, 2).to(output)
+             self.grids[k] = grid
+ 
+         output = output.view(batch_size, 1, n_ch, hsize, wsize)
+@@ -242,8 +243,8 @@
+             shape = grid.shape[:2]
+             strides.append(torch.full((*shape, 1), stride))
+ 
+-        grids = torch.cat(grids, dim=1).type(dtype)
+-        strides = torch.cat(strides, dim=1).type(dtype)
++        grids = torch.cat(grids, dim=1).to(outputs)
++        strides = torch.cat(strides, dim=1).to(outputs)
+ 
+         outputs = torch.cat([
+             (outputs[..., 0:2] + grids) * strides,
+--- a/yolox/models/losses.py
++++ b/yolox/models/losses.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python
+ # -*- encoding: utf-8 -*-
+ # Copyright (c) Megvii Inc. All rights reserved.
++# Modified from upstream YOLOX for Banked: tensor casts use .to() so it runs on Apple silicon (MPS); see VENDORED.md.
+ 
+ import torch
+ import torch.nn as nn
+@@ -27,7 +28,7 @@
+         area_p = torch.prod(pred[:, 2:], 1)
+         area_g = torch.prod(target[:, 2:], 1)
+ 
+-        en = (tl < br).type(tl.type()).prod(dim=1)
++        en = (tl < br).to(tl).prod(dim=1)
+         area_i = torch.prod(br - tl, 1) * en
+         area_u = area_p + area_g - area_i
+         iou = (area_i) / (area_u + 1e-16)
+--- a/yolox/utils/boxes.py
++++ b/yolox/utils/boxes.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+ # Copyright (c) Megvii Inc. All rights reserved.
++# Modified from upstream YOLOX for Banked: tensor casts use .to() so it runs on Apple silicon (MPS); see VENDORED.md.
+ 
+ import numpy as np
+ 
+@@ -97,7 +98,7 @@
+ 
+         area_a = torch.prod(bboxes_a[:, 2:], 1)
+         area_b = torch.prod(bboxes_b[:, 2:], 1)
+-    en = (tl < br).type(tl.type()).prod(dim=2)
++    en = (tl < br).to(tl).prod(dim=2)
+     area_i = torch.prod(br - tl, 2) * en  # * ((tl < br).all())
+     return area_i / (area_a[:, None] + area_b - area_i)
+ 

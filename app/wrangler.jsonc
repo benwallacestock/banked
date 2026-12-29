@@ -1,0 +1,17 @@
+// Cloudflare Workers: the built app as static assets, no Worker script
+// (app/README.md, Hosting). Workers Builds runs 'pnpm build' in app/, then
+// 'npx wrangler deploy' reads this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "banked",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get dist/404.html with a 404; public/_redirects
+    // rewrites the app's own addresses (/app, /app/*, the old paths) to '/'.
+    "not_found_handling": "404-page",
+    // The default: /app has no app.html, so it is not redirected.
+    "html_handling": "auto-trailing-slash"
+  }
+}

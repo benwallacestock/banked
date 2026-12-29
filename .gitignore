@@ -1,0 +1,45 @@
+.DS_Store
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated datasets and model weights are rebuilt, not committed
+generator/out/
+training/runs/
+*.pth
+*.onnx
+# Except the deployed model, served by the app (app/README.md, The model)
+!app/public/models/*.onnx
+.pytest_cache/
+training/testset/
+training/testset-single/
+training/testset-negative/
+training/testset-captures/
+
+# The web app
+*.tsbuildinfo
+# wrangler dev's local state
+app/.wrangler/
+app/dev-dist/
+
+# Raw photos of the cards and of home (generator/README.md, "Cutting out")
+data/
+# What `banked-gen cutout` makes of them stays local too: the card cut-outs and the
+# box are the publisher's artwork, the table photos and hands are of home. Only the
+# READMEs and the drawn stand-ins in generator/assets/placeholder/ are committed.
+generator/assets/cards/*
+!generator/assets/cards/README.md
+generator/assets/backgrounds/*
+!generator/assets/backgrounds/README.md
+generator/assets/occluders/clutter/*
+!generator/assets/occluders/clutter/README.md
+generator/assets/occluders/hands/*
+!generator/assets/occluders/hands/README.md
+
+# The phone server's self-signed certificate (scripts/serve-phone.mjs)
+app/.cert/
+
+# Soundtrack comparison cuts of the ad; `pnpm ad` re-makes them
+docs/media/banked-[abc].mp4

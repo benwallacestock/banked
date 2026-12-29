@@ -1,0 +1,6 @@
+# Everything may be crawled: the app (/app) says noindex itself, in its
+# headers and its page, which a crawler must be allowed to read.
+User-agent: *
+Allow: /
+
+Sitemap: https://banked.bnjmn.ws/sitemap.xml

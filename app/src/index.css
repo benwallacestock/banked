@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+
+/* The design tokens from docs/design/ui-spec.md, the only colours, fonts and
+   type sizes the app uses. The default palette is cleared so that a colour
+   outside this list does not build. Static, so the canvas drawing (the
+   camera outlines, the share image) can read every token at run time. */
+@theme static {
+  --color-*: initial;
+  --color-bg: #0f1110;
+  --color-surface: #1a1d1b;
+  --color-track: #333935;
+  --color-border: #4a514c;
+  --color-border-dashed: #6b736e;
+  --color-text: #f2f4f2;
+  /* Secondary chart labels (D4, D13); not in the spec's token table. */
+  --color-soft: #c9ceca;
+  --color-muted: #a9afab;
+  --color-neutral: #8e9590;
+  --color-ok: #3ddc84;
+  --color-warn: #f5b83d;
+  --color-action: #9aa09c;
+  --color-danger: #ff9c8a;
+  /* The chart's lines beyond the winner's green and the text colour (chart.ts
+     LOOKS): 8:1 or more on bg, and apart from each other under protanopia,
+     deuteranopia and tritanopia (the closest pairs also differ in marker). */
+  --color-chart-sky: #56b4e9;
+  --color-chart-orange: #e69f00;
+  --color-chart-pink: #e08fc0;
+  --color-chart-yellow: #f0e442;
+  --color-chart-violet: #a99bff;
+  --color-camera-bg: #262a27;
+  /* The face of a drawn card in the camera strip placeholder. */
+  --color-card: #f3f1ea;
+
+  --font-*: initial;
+  /* Each with its metric-matched fallback (src/fonts/fonts.css), so text
+     drawn before the font arrives takes the same room. */
+  --font-sans: Inter, 'Inter fallback', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Space Grotesk fallback', system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-caption: 13px;
+  --text-secondary: 14px;
+  --text-button: 15px;
+  --text-body: 16px;
+  --text-name: 17px;
+  --text-panel-title: 22px;
+  --text-list-total: 24px;
+  --text-title: 30px;
+  --text-final: 32px;
+  --text-score: 44px;
+  /* The landing page (src/landing/): its headline, the banked score in the
+     worked hand, the card values, its statements and its body text. */
+  /* Each sentence of the headline on one line (8.3em wide) in the column. */
+  --text-hero: clamp(34px, calc(11.6vw - 4.6px), 68px);
+  --text-banked: clamp(44px, 6vw, 72px);
+  --text-card-value: clamp(22px, 2.6vw, 30px);
+  --text-statement: clamp(28px, 3.6vw, 44px);
+  --text-lede: 18px;
+
+  /* Wider than a phone: the app in a centred column (col); wide enough for
+     two panes (wide), as on a tablet held sideways or a computer. */
+  --breakpoint-col: 600px;
+  --breakpoint-wide: 900px;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-card: 6px;
+  --radius-lg: 8px;
+}
+
+/* Hover only where it is real: a pointer that hovers (Tailwind's own test),
+   and the last pointer not a finger, as some phones' browsers say they can
+   hover and leave the element last tapped :hover (src/app/touch.ts). The
+   :where keeps each rule's specificity as Tailwind's own. */
+@custom-variant hover {
+  @media (hover: hover) {
+    :where(html:not([data-touch])) &:hover {
+      @slot;
+    }
+  }
+}
+/* A phone held sideways: too short for the app's stacked layout. */
+@custom-variant short (@media (max-height: 480px) and (orientation: landscape));
+/* A tall window bigger than a phone: a little more room at the top. */
+@custom-variant tall (@media (min-height: 1000px) and (min-width: 600px));
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* The artboards use the browser's normal line height. */
+    line-height: normal;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  /* One focus ring everywhere, in the green. */
+  :focus-visible {
+    outline: 2px solid var(--color-ok);
+    outline-offset: 2px;
+  }
+}
+
+/* Safe-area padding: top is the inset plus 8px (12px on list screens), the
+   bottom 24px plus the inset. */
+@utility pt-safe {
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+}
+@utility pt-safe-list {
+  padding-top: calc(env(safe-area-inset-top) + 12px);
+}
+@utility pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+}
+@utility px-safe {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* The seven-number celebration (Entry.tsx, Celebration): the one place the
+   app moves things for fun. The lit number keys flash ok in a run, the
+   banner flashes, the score pops. With reduced motion nothing moves: the keys
+   and the banner are just ok for the moment. */
+@keyframes seven-run {
+  30% {
+    background-color: var(--color-ok);
+    border-color: var(--color-ok);
+    color: var(--color-bg);
+  }
+}
+.seven-run {
+  animation: seven-run 420ms ease-out both;
+}
+@keyframes seven-banner {
+  25% {
+    background-color: var(--color-ok);
+    color: var(--color-bg);
+  }
+}
+.seven-banner {
+  animation: seven-banner 900ms ease-out both;
+}
+@keyframes seven-pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+.seven-pop {
+  display: inline-block;
+  transform-origin: left bottom;
+  animation: seven-pop 360ms ease-out 520ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seven-run,
+  .seven-banner {
+    animation: none;
+    background-color: var(--color-ok);
+    border-color: var(--color-ok);
+    color: var(--color-bg);
+  }
+  .seven-pop {
+    animation: none;
+  }
+}
+
+/* The home page in an installed app's window: its script sends it to /app
+   (landingRedirect in src/boot.ts), and the prerendered page is not shown
+   meanwhile. */
+@media (display-mode: standalone) {
+  .hide-standalone {
+    visibility: hidden;
+  }
+}
+
+/* Printing (the score sheet, src/landing/ScoreSheet.tsx): white paper and
+   dark ink whatever the page's colours, with a margin that fits both A4 and
+   US Letter; everything but the sheet is print:hidden. The page's
+   orientation is set by the sheet, which knows its layout. */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #fff;
+    color: #000;
+    color-scheme: light;
+  }
+}
+
+/* The lock (src/screens/Entry.tsx, LockFrame, LOCK_MS 480): a soft flash as
+   the picture freezes, and the frame drawn in round the strip, a little
+   heavy, then settling to its steady 2px (the half of the 4px stroke inside
+   the strip). With reduced motion the frame is simply there. */
+.lock-frame rect {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation:
+    lock-draw 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    lock-settle 100ms ease-out 380ms both;
+}
+@keyframes lock-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lock-settle {
+  from {
+    stroke-width: 8px;
+  }
+  to {
+    stroke-width: 4px;
+  }
+}
+.lock-flash {
+  opacity: 0;
+  animation: lock-flash 300ms ease-out;
+}
+@keyframes lock-flash {
+  25% {
+    opacity: 0.16;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lock-frame rect,
+  .lock-flash {
+    animation: none;
+  }
+}
+
+/* Reserve the same space for the still and video. Leave room for the controls on short phones. */
+.preview-frame {
+  width: min(100%, 32svh, 16rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  padding: 6px;
+}
+
+@media (min-width: 800px) {
+  :root {
+    --text-hero: min(6.3vw, 68px);
+  }
+
+  .preview-frame {
+    width: 100%;
+  }
+}

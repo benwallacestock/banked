@@ -1,0 +1,59 @@
+{
+  "name": "banked",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "ad": "node scripts/marketing/record.mjs --ad",
+    "marketing": "node scripts/marketing/record.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "fonts": "node scripts/fonts.mjs",
+    "wordmark": "node scripts/outline-wordmark.mjs && biome format --write src/brand/wordmark.ts",
+    "phone": "node scripts/serve-phone.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@capsizecss/metrics": "^4.5.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "playwright": "1.66.0",
+    "schema-dts": "^2.1.0",
+    "subset-font": "^2.10.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "4.173.1"
+  },
+  "packageManager": "pnpm@11.5.1",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.5.1",
+      "onFail": "warn"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Packaging for the vendored YOLOX source in ./yolox (upstream commit 6ddff48).
+# Upstream's setup.py needs torch at build time and compiles a C++ COCO-eval
+# extension, so it cannot be built by uv; this file builds the same Python
+# package without the extension. See VENDORED.md.
+[project]
+name = "yolox"
+version = "0.3.0+banked.6ddff48"
+description = "YOLOX (Megvii-BaseDetection), vendored without the C++ extension"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch",
+    "torchvision",
+    "opencv-python",
+    "loguru",
+    "tqdm",
+    "tabulate",
+    "psutil",
+    "pycocotools",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["yolox*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.cpp", "*.h"]

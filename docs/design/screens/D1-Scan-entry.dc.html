@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D1: scan fills the keypad</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.hb{width:44px;height:44px;flex-shrink:0;border:1px solid #4A514C;border-radius:8px;background:transparent;color:#F2F4F2;display:flex;align-items:center;justify-content:center;padding:0}
+.sg{flex:1 1 0;height:4px;border-radius:2px;background:#333935}
+.sg.d{background:#8E9590}
+.sg.cur{background:#F2F4F2}
+.sg.ok{background:#3DDC84}
+.c{position:absolute;top:74px;width:64px;height:90px;background:#F3F1EA;border-radius:6px;outline:3px solid #3DDC84;outline-offset:2px;color:#171A18;font:700 15px 'Space Grotesk',system-ui,sans-serif}
+.c span{position:absolute;left:6px;top:6px}
+.c.am{outline:3px dashed #F5B83D}
+.c.gr{outline-color:#9AA09C}
+.lb{font-size:13px;font-weight:600;color:#A9AFAB}
+.k{height:44px;border:1px solid #4A514C;border-radius:8px;background:#1A1D1B;color:#F2F4F2;font:600 17px 'Space Grotesk',system-ui,sans-serif;padding:0}
+.k.on{background:#F2F4F2;border-color:#F2F4F2;color:#0F1110;font-weight:700}
+.k.unsure{border:2px dashed #F5B83D;color:#F5B83D}
+.k.act{font:500 13px Inter,system-ui,sans-serif}
+.k.act.on{background:#333935;border-color:#F2F4F2;color:#F2F4F2;font-weight:600}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #0F1110; color: #F2F4F2; font-family: Inter, system-ui, sans-serif">
+<div style="box-sizing: border-box; padding: 52px 12px 8px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="hb" aria-label="Previous player"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 17px; font-weight: 600">Maya</span><span style="font: 600 20px 'Space Grotesk', system-ui, sans-serif">118</span></div>
+<div style="font-size: 13px; color: #A9AFAB">Hand 3 of 8 · next Tom</div>
+</div>
+<button class="hb" aria-label="Next player"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
+<button class="hb" aria-label="All players and standings"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+</div>
+<div style="display: flex; gap: 4px"><div class="sg d"></div><div class="sg d"></div><div class="sg cur"></div><div class="sg"></div><div class="sg"></div><div class="sg"></div><div class="sg"></div><div class="sg"></div></div>
+</div>
+<div style="position: relative; height: 220px; flex-shrink: 0; overflow: hidden; background: #262A27">
+<div class="c" style="left: 16px; transform: rotate(-5deg)"><span>12</span></div>
+<div class="c" style="left: 60px; transform: rotate(-2deg)"><span>9</span></div>
+<div class="c" style="left: 104px; transform: rotate(1deg)"><span>7</span></div>
+<div class="c am" style="left: 148px; transform: rotate(4deg)"><span>3</span></div>
+<div class="c" style="left: 222px; transform: rotate(-3deg)"><span>+4</span></div>
+<div class="c" style="left: 268px; transform: rotate(3deg)"><span>×2</span></div>
+<div class="c gr" style="left: 314px; transform: rotate(-2deg); font: 600 11px Inter, system-ui, sans-serif"><span>Second chance</span></div>
+<div style="position: absolute; left: 12px; top: 12px; height: 28px; padding: 0 10px; border-radius: 6px; background: #0F1110; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><div style="width: 8px; height: 8px; border-radius: 4px; background: #F5B83D"></div>Checking the 3, hold steady</div>
+</div>
+<div style="flex-grow: 1; box-sizing: border-box; padding: 12px 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lb">Numbers</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<button class="k">0</button>
+<button class="k">1</button>
+<button class="k">2</button>
+<button class="k unsure" aria-pressed="mixed">3</button>
+<button class="k">4</button>
+<button class="k">5</button>
+<button class="k">6</button>
+<button class="k on" aria-pressed="true">7</button>
+<button class="k">8</button>
+<button class="k on" aria-pressed="true">9</button>
+<button class="k">10</button>
+<button class="k">11</button>
+<button class="k on" aria-pressed="true">12</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lb">Bonus</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<button class="k">+2</button>
+<button class="k on" aria-pressed="true">+4</button>
+<button class="k">+6</button>
+<button class="k">+8</button>
+<button class="k">+10</button>
+<button class="k on" aria-pressed="true">×2</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lb">Action cards, no points</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button class="k act">Freeze</button>
+<button class="k act">Flip three</button>
+<button class="k act on" aria-pressed="true">Second chance</button>
+</div>
+</div>
+</div>
+<div style="box-sizing: border-box; padding: 12px 20px 24px; border-top: 1px solid #333935; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<div style="font: 700 44px/1 'Space Grotesk', system-ui, sans-serif">66</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: #A9AFAB">
+<div>31 ×2, +4 · 4 of 7 numbers</div>
+<div>Total would be <strong style="color: #F2F4F2; font-weight: 600">184</strong></div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="hb" aria-label="Turn camera off" style="width: 48px; height: 48px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h3M14 4h3v3M17 13v3h-3M6 16H3v-3"/><rect x="7" y="6" width="6" height="8" rx="1"/></svg></button>
+<button style="width: 80px; height: 48px; border: 1px solid #4A514C; border-radius: 8px; background: transparent; color: #FF9C8A; font: 600 15px Inter, system-ui, sans-serif">Bust</button>
+<button style="flex-grow: 1; height: 48px; border: 0; border-radius: 8px; background: #F2F4F2; color: #0F1110; font: 600 16px Inter, system-ui, sans-serif">Save, next: Tom</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
