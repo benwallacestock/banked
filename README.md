@@ -10,8 +10,6 @@
 
 Banked adds up each round of the card game for you: point the phone's camera at a player's hand, or tap the cards in on a keypad. It keeps the game in progress, every finished game and each player's figures on your device. It is free, with no ads and no accounts, works offline and installs to the home screen.
 
-> **Written by an AI.** All of Banked was written by Claude, with some parts by Codex, under human direction: nobody has read every line. It has a test suite and is used for real games, but it is young. Everything stays on your phone, so the worst it can do is add a hand up wrong: check the score before you save it.
-
 <p align="center">
   <img src="docs/screens/scan.png" width="180" alt="The scan screen: the camera has read four drawn cards and locked the hand at 31 points.">
   <img src="docs/screens/entry.png" width="180" alt="The keypad for tapping a hand in, card by card.">
@@ -64,6 +62,10 @@ In testing. It works in Chrome and Firefox on Android; iPhone and Safari have no
 ## Contact
 
 [mail@bnjmn.ws](mailto:mail@bnjmn.ws)
+
+## How it was made
+
+Banked was written by AI, under human direction.
 
 ## Licence
 
