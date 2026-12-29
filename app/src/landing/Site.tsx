@@ -13,8 +13,8 @@ import { HOME, PAGES, type PageInfo } from './pages'
 // affiliated), and the pieces the guides are written with, in the landing
 // page's type scale and 12-column grid.
 
-// The source, once the repository is public; until then no link.
-const SOURCE_URL: string | null = null
+// The public repository, linked from the footer.
+const SOURCE_URL: string | null = 'https://github.com/benwallacestock/banked'
 
 export function browserStorage(): Storage | undefined {
   try {
