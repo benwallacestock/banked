@@ -92,8 +92,9 @@ export function Scoring() {
       <Part title="Cards that score nothing">
         <p>Freeze, Flip Three and Second Chance change how a round plays, but add no points to a hand.</p>
         <p>
-          A Second Chance saves you from one bust: the second copy of the number is discarded with it. If both are still
-          on the table when you score the hand, {APP_NAME} counts the number once and does not call it a bust.
+          A Second Chance saves you from one bust: you discard it together with the second copy of the number, and that
+          second copy adds nothing to your total. If both are still on the table when you score the hand, {APP_NAME}{' '}
+          counts the number once and does not call it a bust.
         </p>
       </Part>
 

@@ -63,10 +63,10 @@ export function Calculator() {
         </p>
       </Part>
 
-      <Part title="The keys">
+      <Part title="Tapping the cards">
         <p>
-          Tap a number again for a second copy: that is a bust, and its key shows a small 2, unless the hand holds a
-          Second Chance, which covers it. Tap once more to take it off, or hold any key for half a second. Freeze, Flip
+          Tap a number again for a second copy: that is a bust, and the card shows a small 2, unless the hand holds a
+          Second Chance, which covers it. Tap once more to take it off, or hold any card for half a second. Freeze, Flip
           Three and Second Chance can be tapped in, but score nothing.
         </p>
       </Part>
@@ -74,7 +74,7 @@ export function Calculator() {
       <OpenApp title="Keeping score for a whole game?">
         <p>
           {APP_NAME} keeps every player's total, round by round, and can read the hand with your phone's camera instead
-          of the keys. It is free and works offline; see the <a href={FAQ.path}>questions</a>.
+          of you tapping the cards in. It is free and works offline; see the <a href={FAQ.path}>questions</a>.
         </p>
       </OpenApp>
     </PageShell>

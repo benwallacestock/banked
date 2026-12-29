@@ -13,14 +13,14 @@ Banked adds up each round of the card game for you: point the phone's camera at 
 <p align="center">
   <img src="docs/screens/scan.png" width="180" alt="The scan screen: the camera has read four drawn cards and locked the hand at 31 points.">
   <img src="docs/screens/entry.png" width="180" alt="The keypad for tapping a hand in, card by card.">
-  <img src="docs/screens/round.png" width="180" alt="The round screen: each player's total and what they need.">
+  <img src="docs/screens/round.png" width="180" alt="The round screen: each player's total and who leads.">
   <img src="docs/screens/game-over.png" width="180" alt="The end of a game: the winner and a chart of every round.">
 </p>
 
 ## What it does
 
 - Scores a hand from the camera or from a keypad of every card: numbers, plus cards, ×2 and action cards, with busts and the seven-number bonus.
-- Keeps running totals to the target (200 unless changed, 50 to 1000) or for a fixed number of rounds, and says what each player needs: "16 short of 200", "21 behind Maya".
+- Keeps running totals to the target (200 unless changed, 50 to 1000) or for a fixed number of rounds, and says who leads, by how much and how far from the target: "Maya leads Tom by 30 and is 97 short of 200".
 - Takes hands in any order, and any hand can be undone or changed later.
 - Ends with the result, a chart of the game and a picture to share.
 - Remembers players across games: past games, each player's stats, and renaming or merging players.
@@ -28,7 +28,7 @@ Banked adds up each round of the card game for you: point the phone's camera at 
 
 ## How the scan works
 
-A small card detector runs in the browser on the phone and reads the cards in view, frame by frame; the picture never leaves the device, nothing is uploaded and there is no server. When the same hand has held steady for a moment it locks and shows the score; fix a key if it misread, then one tap saves it. The scan screenshot above and the [scan clip](docs/media/scan.gif) use drawn cards and simulated detections. The app tracks the cards, locks and scores the hand. The detector is trained on generated pictures of cards (`generator/` and `training/`). The photos of the real cards those pictures are made from are not in this repo, as the card art belongs to the publisher; the repo has drawn placeholder cards instead, so the generator and training run from a fresh clone, and [`generator/README.md`](generator/README.md) explains how to cut out photos of your own cards.
+The scanner runs in the browser on the phone and reads the cards in view; the picture never leaves the device, nothing is uploaded and there is no server. When the same hand has held steady for a moment it locks and shows the score; fix any card it misread, then tap Save. The scan screenshot above and the [scan clip](docs/media/scan.gif) use drawn cards and simulated detections. The app tracks the cards, locks and scores the hand. The scanner's card detector is trained on generated pictures of cards (`generator/` and `training/`). The photos of the real cards those pictures are made from are not in this repo, as the card art belongs to the publisher; the repo has drawn placeholder cards instead, so the generator and training run from a fresh clone, and [`generator/README.md`](generator/README.md) explains how to cut out photos of your own cards.
 
 ## Run it
 

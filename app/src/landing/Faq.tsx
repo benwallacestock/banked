@@ -29,8 +29,8 @@ export const QUESTIONS: Question[] = [
     answer: (
       <p>
         The original game: number cards from 0 to 12, the plus cards, the ×2, and Freeze, Flip Three and Second Chance.
-        A hand holding a Second Chance and two of a number is not a bust: the number counts once. Flip 7 With a
-        Vengeance is not supported yet.
+        A hand holding a Second Chance and two of a number is not a bust: the number counts once, and the second copy
+        adds nothing. Flip 7 With a Vengeance is not supported yet.
       </p>
     ),
   },
@@ -71,7 +71,7 @@ export const QUESTIONS: Question[] = [
     question: 'Does the camera upload anything?',
     answer: (
       <p>
-        No. The card detector runs in your browser, on your phone. No picture leaves it: nothing is recorded, kept or
+        No. The scanner runs in your browser, on your phone. No picture leaves it: nothing is recorded, kept or
         uploaded, and {APP_NAME} has no server to send it to. See <a href={PRIVACY.path}>privacy</a>.
       </p>
     ),
@@ -103,10 +103,11 @@ export const QUESTIONS: Question[] = [
     question: 'The scan read a card wrong. How do I fix it?',
     answer: (
       <p>
-        Tap the right keys: a key you tap is yours, and the scan does not change it again. A hand that locks waits for
-        you: fix the keys, or tap Rescan, then save. Holding a key for half a second turns it off. To change a hand
-        already saved, tap the player on the round screen; for an earlier round, tap the list button at the top of their
-        hand and choose the round. The camera button there scans the cards again.
+        Tap the right cards under the picture: a card you tap stays as you set it, and the scan does not change it
+        again. A hand that locks waits for you: fix any card it misread, or tap Rescan, then tap Save. Holding a card
+        for half a second takes it off. To change a hand already saved, tap the player on the round screen; for an
+        earlier round, tap the list button at the top of their hand and choose the round. The camera button there scans
+        the cards again.
       </p>
     ),
   },

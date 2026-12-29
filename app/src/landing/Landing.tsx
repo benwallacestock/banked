@@ -41,10 +41,11 @@ const SCREEN_SIZE = { width: 560, height: 1034 }
 
 const HAND = ['12', '9', '6', '+4']
 
+// A round as the app plays it (the round screen, D14, and Entry).
 const STEPS = [
-  'Scan or tap in each hand.',
-  'It adds up the round and says who needs what.',
-  'First to 200 wins, or play a set number of rounds.',
+  'As each player goes out, scan their hand or tap the cards in.',
+  'Check the score and save it, or mark them bust.',
+  'The totals and who leads update with each hand, until the round is done.',
 ]
 
 const GUIDES = [
@@ -62,7 +63,7 @@ export function Landing({ storage }: { storage?: Storage }) {
     <PageShell page={HOME}>
       <section
         aria-labelledby="hero"
-        className="grid items-center gap-6 py-8 min-[800px]:grid-cols-[7fr_5fr] min-[800px]:gap-10 min-[800px]:py-12"
+        className="grid items-start gap-6 py-8 min-[800px]:grid-cols-[7fr_5fr] min-[800px]:gap-10"
       >
         <div className="flex flex-col gap-6">
           <h1 id="hero" className="m-0 font-display text-hero leading-[0.98] font-bold tracking-[-0.03em]">
@@ -71,7 +72,7 @@ export function Landing({ storage }: { storage?: Storage }) {
           </h1>
           <p className="m-0 max-w-[46ch] text-lede leading-[1.5] text-soft">
             {TAGLINE}. Show the camera each player's hand, or tap the cards in, and {APP_NAME} keeps the totals and says
-            who needs what.
+            who leads.
           </p>
           <Actions storage={storage} />
           <WorkedHand />
@@ -114,9 +115,10 @@ export function Landing({ storage }: { storage?: Storage }) {
 
       <Section label="How the scan works">
         <p className="m-0 max-w-[60ch] text-lede leading-[1.55] text-soft">
-          A small card detector runs in the browser on your phone and reads the cards in view. The picture never leaves
-          your device: nothing is uploaded, and there is no server. When the same hand has held steady for a moment it
-          locks and shows the score; one tap saves it, and you are back at the round to pick whoever is out next.
+          The scanner runs in the browser on your phone and reads the cards in view. The picture never leaves your
+          device: nothing is uploaded, and there is no server. When the same hand has held steady for a moment it locks
+          and shows the score. Fix any card it misread, tap Save, and you are back at the round to pick whoever is out
+          next.
         </p>
       </Section>
 
@@ -152,6 +154,9 @@ export function Landing({ storage }: { storage?: Storage }) {
 export default Landing
 
 // Keep one phone in the layout. The still from the tour works offline too.
+// Beside the headline it is sized to the window's height as well (32svh, as
+// on a phone, from 200px to 300px wide), so the whole hero fits a laptop's
+// screen.
 function Phone() {
   const frame = useRef<HTMLElement>(null)
   const [Player, setPlayer] = useState<ComponentType<{ visible: boolean }>>()
@@ -174,7 +179,7 @@ function Phone() {
   return (
     <figure
       ref={frame}
-      className="m-0 mx-auto flex w-full flex-col gap-6 border-t border-track pt-6 min-[800px]:max-w-[300px] min-[800px]:border-0 min-[800px]:pt-0"
+      className="m-0 mx-auto flex w-full flex-col gap-6 border-t border-track pt-6 min-[800px]:max-w-[min(300px,max(200px,32svh))] min-[800px]:border-0 min-[800px]:pt-0"
     >
       {Player ? (
         <Player visible={visible} />

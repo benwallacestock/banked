@@ -90,7 +90,7 @@ export function ScoreSheet({ storage }: { storage?: Storage }) {
       <OpenApp title={`Or let ${APP_NAME} add it up`}>
         <p>
           {APP_NAME} keeps the sheet for you on your phone: show the camera each hand or tap the cards in, and it adds
-          every hand to the right total and says who needs what. Free, no account, works offline.
+          every hand to the right total and says who leads. Free, no account, works offline.
         </p>
       </OpenApp>
     </PageShell>
